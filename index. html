@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Pelan-Pelan — Jadwal & Tracker</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--line:#e2e8f0;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;padding:28px 18px 34px}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+h1{font-size:26px;margin:0 0 6px}header p{margin:0;color:#dbeafe}
+main{margin-top:-18px;padding-bottom:40px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #0f172a0a}
+h2{font-size:18px;margin:0 0 12px}.sub{color:var(--muted);font-size:14px;margin-top:-6px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eef2f7}.row:last-child{border:0}
+.time{font-weight:700;color:var(--blue);min-width:92px}.task{flex:1}.task small{display:block;color:var(--muted)}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--blue)}
+button{border:0;border-radius:12px;background:var(--blue);color:white;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}
+button.secondary{background:#eaf0ff;color:#1e40af}button.danger{background:#fff1f2;color:#be123c}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.progress{height:10px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;background:#22c55e;width:0%;transition:width .2s}
+.stat{font-size:14px;color:var(--muted)}.pill{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700}
+textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}.prompt{background:#f8fafc;border-left:4px solid var(--blue);padding:12px;border-radius:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 20px 28px}
+@media(min-width:620px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .card{margin:14px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Pelan-Pelan 🌱</h1>
+<p>Jadwal ringan untuk membangun kendali dan mengisi hari dengan hal yang berarti.</p>
+</div></header>
+<main class="wrap">
+<section class="card">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+<div><span class="pill">TARGET HARI INI</span><h2 style="margin:8px 0 0">Konsisten, bukan sempurna</h2></div>
+<div style="font-size:30px">🎯</div>
+</div>
+<p class="stat">Centang kegiatan yang sudah dilakukan. Progres tersimpan otomatis di perangkat ini.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="stat" id="progressText">0 dari 7 kegiatan selesai</div>
+</section>
+
+<div class="grid">
+<section class="card">
+<h2>🗓️ Jadwal harian</h2>
+<p class="sub">Waktu fleksibel — sesuaikan dengan jadwal kuliahmu.</p>
+<div id="schedule">
+<div class="row"><span class="time">07.00</span><div class="task">Bangun, rapikan tempat tidur<small>Mulai hari tanpa langsung membuka TikTok.</small></div><input type="checkbox"></div>
+<div class="row"><span class="time">07.30</span><div class="task">Mandi, sarapan, dan persiapan<small>Jaga kebutuhan dasar dulu.</small></div><input type="checkbox"></div>
+<div class="row"><span class="time">Siang</span><div class="task">Kuliah / tugas / aktivitas utama<small>Fokus pada satu hal dalam satu waktu.</small></div><input type="checkbox"></div>
+<div class="row"><span class="time">16.30</span><div class="task">Gerak badan 15–20 menit<small>Jalan kaki atau olahraga ringan.</small></div><input type="checkbox"></div>
+<div class="row"><span class="time">19.00</span><div class="task">Belajar 20–30 menit<small>Pilih satu materi kecil, jangan memaksakan diri.</small></div><input type="checkbox"></div>
+<div class="row"><span class="time">20.00</span><div class="task">Hiburan dengan batas waktu<small>Pasang timer; hindari konten yang memicu dorongan.</small></div><input type="checkbox"></div>
+<div class="row"><span class="time">22.00</span><div class="task">Jauhkan HP dan bersiap tidur<small>Usahakan tidur cukup.</small></div><input type="checkbox"></div>
+</div>
+<div class="actions" style="margin-top:12px"><button class="secondary" id="reset">Reset centang hari ini</button></div>
+</section>
+
+<section class="card">
+<h2>🧭 Saat dorongan muncul</h2>
+<p class="sub">Tidak perlu panik atau memarahi diri sendiri. Coba langkah singkat ini.</p>
+<div class="prompt"><strong>Jeda 10 menit.</strong><br>Tarik napas perlahan, letakkan HP, pindah ke tempat yang lebih terbuka, lalu pilih satu aktivitas pengalih.</div>
+<ul>
+<li>Minum air dan berjalan sebentar.</li>
+<li>Jauhkan akses ke konten pemicu.</li>
+<li>Hubungi teman atau lakukan kegiatan di luar kamar.</li>
+<li>Ingat: dorongan bisa naik lalu turun; kau tidak harus langsung menuruti atau melawannya dengan panik.</li>
+</ul>
+<p class="stat">Kalau terulang, jangan menganggap semua progres hilang. Catat pemicunya dan lanjutkan rutinitas.</p>
+</section>
+</div>
+
+<section class="card">
+<h2>📝 Check-in malam</h2>
+<label class="stat" for="mood">Bagaimana perasaanmu hari ini?</label>
+<select id="mood"><option value="">Pilih satu...</option><option>Tenang</option><option>Biasa saja</option><option>Bosan</option><option>Stres / banyak pikiran</option><option>Kesepian</option><option>Bersemangat</option></select>
+<p><label class="stat" for="trigger">Kapan dorongan paling kuat muncul, dan apa pemicunya?</label></p>
+<textarea id="trigger" placeholder="Contoh: malam hari, sendirian, sedang bosan..."></textarea>
+<p><label class="stat" for="win">Satu hal kecil yang berhasil kulakukan hari ini:</label></p>
+<textarea id="win" placeholder="Contoh: belajar 20 menit, jalan kaki, menunda scrolling..."></textarea>
+<div class="actions"><button id="save">Simpan check-in</button><span class="stat" id="saved"></span></div>
+</section>
+
+<section class="card">
+<h2>🤝 Pegangan untuk 7 hari</h2>
+<ul>
+<li>Tujuan awal bukan harus langsung berhenti selamanya, tetapi mengenali pola dan membangun pilihan yang lebih sehat.</li>
+<li>Jangan ukur keberhasilan hanya dari “streak” atau jumlah hari. Ukur juga apakah tidur, kuliah, dan kegiatanmu membaik.</li>
+<li>Kalau perilaku terasa sulit dikendalikan atau sangat mengganggu hidup, berbicara dengan psikolog/konselor adalah langkah yang wajar.</li>
+</ul>
+<p class="stat">Kalau rasa kosong berubah menjadi keinginan menyakiti diri atau merasa tidak aman, segera hubungi orang tepercaya dan layanan darurat setempat.</p>
+</section>
+</main>
+<footer>Pelan-pelan saja, lek. Satu hari pada satu waktu. Data disimpan lokal di browser perangkat ini.</footer>
+<script>
+const checks=[...document.querySelectorAll('#schedule input[type=checkbox]')];
+const key='pelan-pelan-'+new Date().toLocaleDateString('en-CA');
+const saved=JSON.parse(localStorage.getItem(key)||'[]');
+checks.forEach((c,i)=>{c.checked=!!saved[i];c.addEventListener('change',update)});
+function update(){const vals=checks.map(c=>c.checked);localStorage.setItem(key,JSON.stringify(vals));const n=vals.filter(Boolean).length;document.getElementById('bar').style.width=(n/vals.length*100)+'%';document.getElementById('progressText').textContent=n+' dari '+vals.length+' kegiatan selesai'}
+update();
+document.getElementById('reset').onclick=()=>{checks.forEach(c=>c.checked=false);update()};
+const notesKey='pelan-pelan-notes-'+key;
+const old=JSON.parse(localStorage.getItem(notesKey)||'{}');
+document.getElementById('mood').value=old.mood||'';
+document.getElementById('trigger').value=old.trigger||'';
+document.getElementById('win').value=old.win||'';
+document.getElementById('save').onclick=()=>{localStorage.setItem(notesKey,JSON.stringify({mood:mood.value,trigger:trigger.value,win:win.value}));saved.textContent='Tersimpan ✓'};
+</script>
+</body></html>
